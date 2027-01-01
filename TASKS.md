@@ -3,7 +3,7 @@
 This file is the single source of truth for what happens next. The status table is updated after each completed phase.
 
 - Numeric thresholds marked *(proposed)* are starting points. They are confirmed in the deep dive and frozen before any data is collected.
-- No related work is cited here. Nothing has been searched yet; citations appear only after the novelty gate, in each project's `docs/novelty-check.md`.
+- No related work is cited here. Citations appear only after the novelty gate, in each project's `docs/novelty-check.md`.
 
 ## 1. Common principles
 
@@ -36,9 +36,9 @@ This file is the single source of truth for what happens next. The status table 
 
 | Step | Why here |
 |---|---|
-| 01 | Smallest scope. It builds what the others need: sandboxed test execution, run logs and cost accounting. |
-| 02 | Reuses the 01 runner and adds the key method: an independent oracle that tells "tests pass" apart from "problem solved". |
-| 04 | Needs both: the sandbox from 01, and the oracle method and false-pass taxonomy from 02. Real PRs are messier than curated tasks, so it comes after them. |
+| 01 | Smallest scope: it analyzes public recordings, so it needs no sandbox and no model budget. It builds the tools for reading and comparing agent runs. |
+| 02 | Builds the sandbox, run logs and cost accounting, plus the key method: an independent oracle that tells "tests pass" apart from "problem solved". |
+| 04 | Needs the sandbox, the oracle method and the false-pass taxonomy from 02. Real PRs are messier than curated tasks, so it comes after them. |
 | 03 | Technically independent. It depends on regulatory verification and a hand-annotated gold standard, so those can be prepared while 04 runs. |
 | 05 | Only if its novelty gate shows a clear delta, because tracing is a crowded field. |
 | 06 | Only after at least two projects are completed, and only with access to domain experts. |
@@ -49,31 +49,34 @@ This file is the single source of truth for what happens next. The status table 
 
 ### 01 – Feedback oscillation
 
-- **Objective:** measure how often test feedback makes a coding agent alternate between wrong fixes, and whether detecting this and stopping saves money.
-- **Main research question:** how often does oscillation occur, and does a policy that detects it and stops reduce cost per solved task without losing success rate?
-- **Expected delta:** an operational definition of oscillation, its measured frequency on TypeScript tasks, and the cost/success effect of a stop policy. To be confirmed by the gate.
+> Narrowed on 2027-01-01 after the [novelty check](01-feedback-oscillation/docs/novelty-check.md). It now analyzes recorded runs instead of running an agent.
+
+- **Objective:** find out whether an agent returning to an already rejected version of the code is a good moment to stop the run.
+- **Main research question:** is stopping at such a return better than stopping the same share of runs at random?
+- **Expected delta:** the rate of returns in TypeScript repositories, measured on code content, and the first controlled test we know of as a stop signal.
 - **Hypotheses**
-  - H1: among runs not solved at the first attempt, at least 10% *(proposed)* contain an oscillation.
-  - H2: compared with a fixed attempt cap, the stop policy lowers cost per solved task by at least 15% *(proposed)* and loses at most 2 percentage points of success *(proposed)*.
-  - H3: at equal average cost, the stop policy solves more tasks than simply using a smaller attempt cap.
-- **Repository deliverables (v1):** harness CLI, sandboxed test runner, oscillation detector, pluggable stop policies, run logs, analysis script, small example task set.
+  - H1: at least 5% *(proposed)* of eligible runs return to a rejected code state.
+  - H2: after a return, runs succeed at least 10 percentage points *(proposed)* less often than matched runs at the same point.
+  - H3: stopping at the first return loses fewer successes than a step limit that saves the same number of tokens.
+- **Repository deliverables (v1):** trace reader, code-state rebuilder, return detector, stop-rule simulator, analysis command, small example.
 - **Paper deliverables**
-  - Provisional title: *Going in Circles: Measuring Fix Oscillation in Test-Driven Coding Agents*
-  - Tables: oscillation frequency by model and task type; cost and success by policy.
-  - Figures: example oscillating run; cost versus success curve across policies.
-- **Metrics:** oscillation rate, cost per solved task, success rate, attempts to solution, detector precision on a hand-checked sample.
-- **Baselines:** single attempt without feedback; fixed cap; smaller cap with matched cost; "no progress" stop rule; random stopping at the same rate.
+  - Provisional title: *Back to a Rejected Fix: Code-State Returns as a Stop Signal for TypeScript Coding Agents*
+  - Tables: data funnel; return rate by framework and model; stop rules compared.
+  - Figures: example run; success after a return against matched runs; tokens saved against successes lost.
+- **Metrics:** return rate, success gap to matched runs, lost successes at equal savings, tokens saved, detector precision, rebuildable share.
+- **Baselines:** matched random stopping; step limit with equal savings; alternating-action detector as in OpenHands; never stopping.
 - **Main risks and mitigations**
-  - *A stop-only policy can never increase success.* State the claim as bounded loss, and always compare with the smaller cap (H3).
-  - *Oscillation is rare.* Run a small pilot first. A low frequency with a tight interval is a publishable negative result.
-  - *The definition drives the result.* Report a strict and a loose definition, both fixed in advance.
-  - *Tasks are memorized by the model.* Prefer recent or newly written tasks and report the split.
-- **Completion criterion:** H1–H3 each answered with confidence intervals, results regenerated by one command, paper draft complete.
+  - *The data hides the problem.* The dataset paper says runs that hit the step limit were removed. Treat rates as a lower bound and check each release.
+  - *Code states cannot be rebuilt,* mainly because of edits through the shell. The pilot measures this before anything else is built.
+  - *The signal reflects task difficulty.* Repeat the comparison between runs of the same task.
+  - *The signal does not help.* Plausible given earlier work, and publishable as a negative result.
+  - *Someone publishes first.* Repeat the search before the main analysis and before the paper.
+- **Completion criterion:** H1–H3 each answered with confidence intervals on held-out data, results regenerated by one command, paper draft complete.
+- **Next step:** pilot on 200 TypeScript runs, with the go/no-go conditions in the [evaluation plan](01-feedback-oscillation/docs/evaluation-plan.md).
 - **Deep-dive questions**
-  - Which model or models, and what total token budget?
-  - Existing agent or a minimal loop of our own? A minimal loop is easier to control; an existing agent is more realistic.
-  - Which tasks: existing benchmark, newly written, or mixed?
-  - After detection: only stop, or also test "restart with a clean context"?
+  - Which dataset releases, and did each one remove runs that hit the step limit?
+  - Should going back to the original code count as a stop signal?
+  - Who labels part of the hand-checked sample as a second person?
 
 ### 02 – False-pass benchmark
 
@@ -235,7 +238,7 @@ Development: `not started` → `deep dive` → `building` → `experiments` → 
 
 | Project | Novelty gate | Development | Last update |
 |---|---|---|---|
-| 01 Feedback oscillation | planned | not started | 2027-01-01 |
+| 01 Feedback oscillation | narrow (confirmed) | deep dive: pilot next | 2027-01-01 |
 | 02 False-pass benchmark | planned | not started | 2027-01-01 |
 | 04 Silent failure PR audit | planned | not started | 2027-01-01 |
 | 03 AI Act sector checker | planned | not started | 2027-01-01 |
@@ -247,7 +250,7 @@ Development: `not started` → `deep dive` → `building` → `experiments` → 
 | Item | Value |
 |---|---|
 | Date of last run | never |
-| Candidates in backlog | 0 |
+| Candidates in backlog | 1 (S-001, own idea, not from a run) |
 | Proposals awaiting decision | none |
 | Schedule | weekly is the target; no automation has been set up |
 

@@ -2,13 +2,13 @@
 
 Research and proof-of-concept projects on AI agents. Each project aims at a working tool and a short paper with reproducible numbers, including negative results.
 
-**Current state:** planning. There is no application code yet, and no novelty check has been run.
+**Current state:** planning. There is no application code yet. The novelty check for 01 is done; the others have not been run.
 
 ## Projects
 
 | # | Project | Question | State |
 |---|---|---|---|
-| 01 | [Feedback oscillation](01-feedback-oscillation/) | How often does test feedback make an agent alternate between wrong fixes, and does stopping early save money? | planned |
+| 01 | [Feedback oscillation](01-feedback-oscillation/) | When an agent returns to an already rejected version of the code, is that a good moment to stop? | narrowed, pilot next |
 | 02 | [False-pass benchmark](02-false-pass-benchmark/) | How often does a fix pass the tests without resolving the problem? | planned |
 | 03 | [AI Act sector checker](03-ai-act-sector-checker/) | How well does an LLM extract AI Act obligations from German legal text? | planned |
 | 04 | [Silent failure PR audit](04-silent-failure-pr-audit/) | How often do agent PRs claim more than they deliver? | planned |

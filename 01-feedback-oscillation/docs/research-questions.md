@@ -1,33 +1,41 @@
 # 01 – Research questions and hypotheses
 
-Values marked *(proposed)* are confirmed in the deep dive and frozen before data collection.
+Narrowed on 2027-01-01 after the [novelty check](novelty-check.md). Values marked *(proposed)* are confirmed after the pilot and frozen before the main analysis.
 
 ## Questions
 
-- **RQ1:** How often does oscillation occur in runs that are not solved at the first attempt?
-- **RQ2:** Does a policy that detects oscillation and stops reduce cost per solved task without an unacceptable loss of success rate?
-- **RQ3:** Is the policy better than simply allowing fewer attempts?
+- **RQ1:** In TypeScript repositories, how often does a coding agent bring the code back to a state that the tests already rejected?
+- **RQ2:** Is a run that does this less likely to succeed than comparable runs at the same point?
+- **RQ3:** Is this a better moment to stop than a random moment or a simple step limit?
 
 ## Definitions
 
-- **Attempt:** one patch proposed by the agent, followed by one test run.
-- **Strict oscillation:** the normalized patch returns to an earlier state after at least one different patch (A → B → A).
-- **Loose oscillation:** the set of failing tests returns to an earlier set after having changed, even if the patches differ.
-- **Not oscillation:** repeating the same patch without a change in between. This is stagnation and is counted separately.
+- **Code state:** the content of all source files the agent has changed, after normalizing formatting. Test files and the agent's own scratch files are excluded.
+- **Rejected state:** a code state on which the agent ran tests and at least one failed, before making another edit.
+- **Return (strict):** the code becomes identical to an earlier rejected state after at least one different state (A → B → A). This is the main definition.
+- **Return (loose):** one file goes back to earlier content while other files differ. Reported separately.
+- **Full undo:** the code goes back to the original version, before any edit. Counted separately, because it can be deliberate.
+- **Not a return:** repeating the same command, re-running tests, or making an edit that changes nothing.
+- **Eligible run:** has a known outcome, a code state that can be rebuilt, at least two different code states and at least one rejected state.
 
 ## Hypotheses
 
 | ID | Hypothesis | Not supported if |
 |---|---|---|
-| H1 | At least 10% *(proposed)* of runs not solved at the first attempt contain an oscillation. | The interval for the rate lies below 10%. |
-| H2 | Compared with the fixed cap, cost per solved task falls by at least 15% *(proposed)* and success falls by at most 2 percentage points *(proposed)*. | Savings are smaller, or the loss of success is larger. |
-| H3 | At equal average cost, the stop policy solves more tasks than a smaller fixed cap. | The smaller cap performs equally well or better. |
+| H1 | At least 5% *(proposed)* of eligible runs contain a strict return. | The interval for the rate lies below 5%. |
+| H2 | After a strict return, runs succeed at least 10 percentage points *(proposed)* less often than matched runs at the same point. | The interval for the difference excludes a gap of 10 points or more. |
+| H3 | Stopping at the first strict return loses fewer successes than a step limit that saves the same number of tokens. | The step limit loses as many or fewer. |
 
-If the interval is too wide to decide, the result is reported as inconclusive. Hypotheses that turn out to be false are reported in the paper.
+If the interval is too wide to decide, the result is inconclusive. If H2 is false, the paper says so: a return looks like failure but does not predict it. Earlier work makes this outcome plausible.
 
-## To clarify in the deep dive
+## Outside the scope of version 1
 
-- Model or models, and total token budget
-- Existing agent or a minimal loop of our own
-- Task source and number of tasks
-- Stop only, or also restart with a clean context
+- Running agents live, or redirecting them instead of stopping. Redirecting has already been studied.
+- Training a model to predict failure.
+- Comparing TypeScript with Python. Possible later with the same data.
+
+## To clarify before the main analysis
+
+- Which dataset releases to use, and whether each one removed runs that hit the step limit
+- Whether a full undo should count as a stop signal
+- Who labels the second half of the hand-checked sample

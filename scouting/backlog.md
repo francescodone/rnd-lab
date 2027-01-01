@@ -1,11 +1,12 @@
 # Backlog
 
-No candidates yet: no scouting run has been made.
+No scouting run has been made yet. S-001 is an idea added by hand.
 
 ## Candidates
 
 | ID | Date | Candidate | Delta | Feasibility | Measurability | Visibility | Fit | Total (/25) | Reasoning (one line) | Novelty gate | Status | Run |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| S-001 | 2027-01-01 | **Blocked by the sandbox:** how often coding agents hit sandbox limits, and what they do next (stop, ask, work around it, or claim success) | 3 | 4 | 4 | 4 | 5 | 20 | Narrow, measurable angle on agent sandboxing; could reuse the 02 sandbox and the 04 claim checks. Delta is a guess until searched | not run | new | own idea |
 
 ## Scoring
 
