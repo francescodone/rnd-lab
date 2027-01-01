@@ -1,10 +1,10 @@
 # 01 – Pilot report
 
-**Date:** 2027-01-01. **Outcome:** one of the three conditions for continuing is not met. The [plan](evaluation-plan.md) says to stop here and decide how to go on.
+**Date:** 2027-01-01. **Outcome:** one of the three conditions for continuing is not met. The [plan](evaluation-plan.md) says to stop here and decide how to go on. Decision: close 01 with a [paper](../PAPER.md) on the negative result.
 
 ## Result
 
-Coding agents rarely go back to code that the tests or the compiler already rejected. In 565 eligible runs, 6 did: **1.1%** (95% interval 0.5 to 2.3%). Stopping each of them at that moment would have skipped **0.72%** of all messages, so the stop signal could save very little even if it were perfect.
+Coding agents rarely go back to code that the tests or the compiler already rejected. In 565 eligible runs, 6 did: **1.1%** (95% interval 0.2 to 2.3%, resampling repositories). Stopping each of them at that moment would have skipped **0.72%** of all messages, so the stop signal could save very little even if it were perfect.
 
 ## Go/no-go conditions
 
@@ -58,20 +58,21 @@ The pilot was built to test feasibility, not the hypotheses. Still:
 ## Limits
 
 - **One reader:** the hand check was done by one reader, the AI assistant that also wrote the detector. Nobody has repeated it.
-- **Missed returns:** only detected returns were read, so the real rate may be higher. In one run, `295d14cc`, the agent goes back and forth seven times, but its own scratch script rejected the code, not the tests. 17% of test results in the second sample could not be read automatically.
+- **Missed returns:** the 22 rebuilt runs that went back to earlier code without a recognized rejection were read later. None is a missed return under the definition; the verdicts are in [missed-check.json](../pilot/missed-check.json). In one of them, `295d14cc`, the agent goes back and forth seven times, but its own scratch script rejected the code, not the tests. 17% of test results in the second sample could not be read automatically.
 - **Detector changed after the first sample:** compiler errors were added and `git stash` was excluded. The second sample tests the changed version, and every change is listed in the [plan](evaluation-plan.md#deviations-from-the-plan).
 - **Known error, not corrected:** `.gitignore` counts as source code. It caused one false alarm.
 - **Equal shares per framework:** the samples do not reflect how common each framework is in the dataset. All confirmed returns come from OpenHands and SWE-agent runs, none from the 480 Claude Code and OpenCode runs.
-- **Independence:** some runs belong to the same repository, so the intervals are slightly too narrow.
+- **Independence:** some runs belong to the same repository. The intervals for the return rate take this into account; the others are slightly too narrow.
+- **Concentration:** 5 of the 6 confirmed runs come from one model, `qwen35_122b` (5 of its 61 eligible runs), and 3 come from one repository. The rate may differ strongly between models.
 - **Filtered data:** the dataset paper says runs that hit the step limit were removed. Those runs may contain more returns.
 
 ## Options
 
-1. **Close 01 with a short paper on this negative result.** Nearly all the data is there. Still needed: a second reader for the verdicts, and a check of returns the detector may have missed.
+1. **Close 01 with a short paper on this negative result.** Nearly all the data is there. Still needed: a second reader for the verdicts.
 2. **Improve the detector and measure the rate on the full dataset.** This gives a narrower interval, but the pilot already shows that the practical value is low.
 3. **Widen the definition,** for example to returns rejected by the agent's own scripts. This is a new question and needs its own novelty check.
 
-Recommended: option 1.
+**Chosen on 2027-01-01: option 1.**
 
 ## Reproduce
 

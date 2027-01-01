@@ -1,6 +1,6 @@
 # 01 – Evaluation plan
 
-**State:** on hold. The [pilot](pilot.md) did not meet one of its three conditions, so the next step is a decision. The plan was never frozen and the main analysis has not started.
+**State:** closed on 2027-01-01. The [pilot](pilot.md) did not meet one of its three conditions, and the project ends with a [paper](../PAPER.md) on the negative result. The plan was never frozen, and phases 2 and 3 were not carried out. They stay here as a record.
 
 ## Approach
 
@@ -94,7 +94,7 @@ Only if H2 and H3 are supported, and only after approval: apply the rule to a ru
 
 ## Deviations from the plan
 
-All changes below were made during the pilot, before any main analysis.
+All changes below were made during or after the pilot. No main analysis was run.
 
 | Date | Change | Reason | Seen before the change |
 |---|---|---|---|
@@ -103,6 +103,10 @@ All changes below were made during the pilot, before any main analysis.
 | 2027-01-01 | `git stash` round trips no longer count as a return | Both detected returns were checks of whether failures already existed, not decisions to go back | First 200 runs |
 | 2027-01-01 | 800 more runs sampled, only for the hand check | Two detected returns are too few to judge the detector | First 200 runs |
 | 2027-01-01 | mini-SWE-agent excluded from the second sample | Its code state could be rebuilt in 11 of 40 runs | First 200 runs |
+| 2027-01-01 | Main analysis dropped; the pilot data is reported as an exploratory result | One condition was not met, and the possible saving is small | All pilot results |
+| 2027-01-01 | 22 further runs read by hand for missed returns | Only detected returns had been read | All pilot results |
+| 2027-01-01 | Results also split by model | Five of the six confirmed runs come from one model | All pilot results |
+| 2027-01-01 | Blind second check prepared for all 43 cases instead of half of them | The number of cases is small | All pilot results |
 
 ### Rules for the hand check
 

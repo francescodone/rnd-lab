@@ -2,7 +2,7 @@
 
 Narrowed on 2027-01-01 after the [novelty check](novelty-check.md). Values marked *(proposed)* are confirmed after the pilot and frozen before the main analysis.
 
-> **After the pilot:** H1 is very unlikely to hold. The pilot also changed two definitions: compiler errors count as a rejection, and `git stash` round trips do not count as a return. See the [pilot report](pilot.md).
+> **Closed on 2027-01-01:** H1 is not supported, H2 cannot be judged and H3 was not tested. See the [paper](../PAPER.md). The pilot also changed two definitions: compiler errors count as a rejection, and `git stash` round trips do not count as a return. See the [pilot report](pilot.md).
 
 ## Questions
 

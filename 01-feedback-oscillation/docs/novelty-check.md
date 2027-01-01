@@ -30,7 +30,7 @@ All opened and read in the relevant sections on 2027-01-01.
 
 | # | Work | Research question | Main result | What it does not cover |
 |---|---|---|---|---|
-| 1 | [Process-Centric Analysis of Agentic Software Systems](https://arxiv.org/abs/2512.02393) (Graphectory, PACMPL/OOPSLA) | What do agent runs reveal beyond pass or fail? | Analyzes 4,000 SWE-bench Verified runs and labels edit reversions. Online monitoring that detects action cycles and redirects the agent cut oscillation by over 90% and raised resolution by 6.9 to 23.5 points. | The intervention covers 86 runs selected because they had problems, and redirects instead of stopping. The baseline counts a task as solved only if all its repeated runs solve it. No random-intervention control found. |
+| 1 | [Process-Centric Analysis of Agentic Software Systems](https://arxiv.org/abs/2512.02393) (Graphectory, PACMPL/OOPSLA) | What do agent runs reveal beyond pass or fail? | Analyzes 4,000 SWE-bench Verified runs and labels edit reversions. Online monitoring that detects action cycles and redirects the agent cut oscillation by over 90% and raised resolution of problem cases by 6.9% to 23.5%. | The intervention covers 86 runs selected because they had problems, and redirects instead of stopping. The baseline counts a task as solved only if all its repeated runs solve it. No random-intervention control found. |
 | 2 | [The Best Programming Language for Tokenmaxxing](https://arxiv.org/abs/2607.22807) | How does token cost vary by programming language? | Describes agents that alternate between 2–3 broken attempts. For Gemma on OCaml, 31% of 1,196 "still stuck" steps rewrote a byte-identical earlier solution. | Contest problems in Python, Java, Rust and OCaml; no TypeScript and no repositories. No stop policy. |
 | 3 | [Continue or Restart?](https://arxiv.org/abs/2610.35971) | Can early signals tell which runs to stop? | On 147,002 public runs, early signals barely separate good and bad attempts at the same task (AUC 0.50 at 20k tokens). Learned restarts beat random ones by at most 1.98 points; simply continuing was better in 216 of 224 configurations. | Tests general predictors at fixed token points, not the specific event of code returning to an earlier state. |
 
@@ -45,7 +45,8 @@ All opened and read in the relevant sections on 2027-01-01.
 | [Done, But Still Working](https://arxiv.org/abs/2611.22901) | Already replays stop rules on recorded runs, so that method is not new. Its rules react to passing tests or unchanged patches. |
 | [StopLoss](https://arxiv.org/abs/2610.25525), [FailFast](https://arxiv.org/abs/2608.03222) | Trained models that predict failure and stop. Possible strong baselines. |
 | [Dissecting model behavior through agent trajectories](https://arxiv.org/abs/2606.17454) | Replays repository state after each edit and measures backtracking. Shows a deliberate revert that helped find a second bug. |
-| [agent-failure-census](https://github.com/ams-belal/agent-failure-census) | 6.1% of 2,000 runs resubmit the same **rejected** edit at least four times. It explicitly does not test a guard. |
+| [agent-failure-census](https://github.com/ams-belal/agent-failure-census) | 6.1% of 2,000 runs resubmit the same edit at least four times after the **editor** rejected it. This is not a rejection by tests. It explicitly does not test a guard. |
+| [Termination Lag](https://arxiv.org/abs/2611.14960) | Found in the repeated search. Tests every patch in a run. In 1 to 8% of cases agents undo a patch that was already correct, which is the opposite of our question. |
 | [OpenHands stuck detector](https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-sdk/openhands/sdk/conversation/stuck_detector.py) | Detects alternating action patterns. A ready-made baseline. |
 
 ## Answers to the planned questions
@@ -85,6 +86,10 @@ All queries were run on 2027-01-01. Terms were adapted to each source's syntax.
 | 6 | coding agent trajectory analysis failure modes | done: FailFast and others | **failed:** throttled on every try | done, nothing relevant |
 
 Also used: eight further arXiv queries, five web searches, and the list of papers citing work 1, where LivePlan and TraceProbe were found.
+
+### Repeated before writing the paper
+
+Nine further arXiv queries on 2027-01-01 about returns to earlier code, reverts, loops and stopping. They found one more relevant work, Termination Lag, and nothing that measures returns to rejected code in TypeScript repositories or tests them as a stop signal. Three other papers were opened and are only loosely related: [2612.41320](https://arxiv.org/abs/2612.41320), [2610.09088](https://arxiv.org/abs/2610.09088) and [2610.31895](https://arxiv.org/abs/2610.31895).
 
 ## Could not be verified
 
