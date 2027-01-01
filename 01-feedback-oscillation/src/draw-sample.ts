@@ -6,6 +6,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import type { IndexedRun } from './build-index.ts';
 import { REVISION, mapLimit, openParquet, patientFetch } from './dataset.ts';
+import { seededRandom } from './random.ts';
 import { asyncBufferFromUrl, parquetReadObjects } from 'hyparquet';
 import { compressors } from 'hyparquet-compressors';
 
@@ -14,16 +15,6 @@ const name = isCheck ? 'check-sample' : 'sample';
 const PER_FRAMEWORK = isCheck ? 200 : 40;
 const SEED = isCheck ? 20270102 : 20270101;
 const TASKS = 'https://huggingface.co/datasets/nebius/SWE-rebench-V2/resolve/d7608f017a29ab256400ad4b73d5248d97204966/data/train-00000-of-00001.parquet';
-
-/** Small seeded random generator (mulberry32). */
-function seededRandom(seed: number): () => number {
-  return () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 const index = JSON.parse(readFileSync('data/index.json', 'utf8')) as { revision: string; runs: IndexedRun[] };
 if (index.revision !== REVISION) throw new Error('The index belongs to another dataset revision');

@@ -1,25 +1,13 @@
 /** Rebuilds every run of a pilot sample and checks the go/no-go conditions. Usage: node src/analyze.ts [sample|check-sample] */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { mapLimit, patientFetch } from './dataset.ts';
+import { writeFileSync } from 'node:fs';
+import { mapLimit } from './dataset.ts';
 import { interval } from './interval.ts';
-import { applyPatch, isSource, normalize, replay, touchedPaths, type Files, type Message, type Replay } from './replay.ts';
+import { loadRun, readSample } from './load.ts';
+import { applyPatch, isSource, normalize, type Files, type Replay } from './replay.ts';
 import { findAllReturns, findLooseReturns } from './returns.ts';
 
-interface SampledRun { framework: string; model: string; instance: string; repo: string; run: string; resolved: number; baseCommit: string | null }
-
 const name = process.argv[2] ?? 'sample';
-const { runs } = JSON.parse(readFileSync(`pilot/${name}.json`, 'utf8')) as { runs: SampledRun[] };
-mkdirSync('data/base', { recursive: true });
-
-async function originalFile(run: SampledRun, path: string): Promise<string | null> {
-  const cached = `data/base/${run.repo.replace('/', '__')}@${run.baseCommit!.slice(0, 12)}__${path.replaceAll('/', '~')}`.slice(0, 240).concat('.json');
-  if (existsSync(cached)) { const { content } = JSON.parse(readFileSync(cached, 'utf8')); return content; }
-  const response = await patientFetch(`https://raw.githubusercontent.com/${run.repo}/${run.baseCommit}/${path.split('/').map(encodeURIComponent).join('/')}`);
-  if (!response.ok && response.status !== 404) throw new Error(`${response.status} for ${run.repo}/${path}`);
-  const content = response.ok ? await response.text() : null;
-  writeFileSync(cached, JSON.stringify({ content }));
-  return content;
-}
+const runs = readSample(name);
 
 /** Compares the rebuilt code with the final patch recorded in the dataset. */
 function finalMatches(result: Replay, patch: string, base: Files): { ok: boolean; reason: string } {
@@ -38,12 +26,7 @@ function finalMatches(result: Replay, patch: string, base: Files): { ok: boolean
 }
 
 const results = await mapLimit(runs, 4, async (run) => {
-  const { messages, finalPatch } = JSON.parse(readFileSync(`data/runs/${run.run}.json`, 'utf8')) as { messages: Message[]; finalPatch: string };
-  const paths = touchedPaths(messages);
-  for (const match of finalPatch.matchAll(/^diff --git a\/(.+?) b\/(.+)$/gm)) { paths.add(match[1]!); paths.add(match[2]!); }
-  const wanted = [...paths].filter((path) => !/(^|\/)node_modules\//.test(path) && !/[*?{}$`\s]/.test(path));
-  const base: Files = new Map(await mapLimit(wanted, 4, async (path) => [path, run.baseCommit ? await originalFile(run, path) : null] as const));
-  const result = replay(messages, base, !['opencode', 'minisweagent'].includes(run.framework));
+  const { messages, finalPatch, base, result } = await loadRun(run);
   const match = finalMatches(result, finalPatch, base);
   const rebuilt = match.ok && result.inconsistent.length === 0;
   const rejected = result.tests.some(({ outcome }) => outcome === 'fail' || outcome === 'error');

@@ -13,6 +13,7 @@
     "sample": "node src/draw-sample.ts",
     "analyze": "node src/analyze.ts",
     "summary": "node src/summary.ts",
+    "second-check": "node src/second-check.ts",
     "test": "node --test test/*.test.ts"
   },
   "dependencies": {
