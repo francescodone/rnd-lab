@@ -1,6 +1,6 @@
 # 01 – Evaluation plan
 
-**State:** draft. To be frozen, in its own commit, after the pilot and before the main analysis.
+**State:** on hold. The [pilot](pilot.md) did not meet one of its three conditions, so the next step is a decision. The plan was never frozen and the main analysis has not started.
 
 ## Approach
 
@@ -10,7 +10,7 @@ This also sets the limit of the claim: a rule that only stops can save tokens, b
 
 ## Data
 
-[Open-SWE-Traces](https://huggingface.co/datasets/nvidia/Open-SWE-Traces) (NVIDIA, CC BY 4.0): about 87,000 TypeScript runs across four releases, with a solved/unsolved label.
+[Open-SWE-Traces](https://huggingface.co/datasets/nvidia/Open-SWE-Traces) (NVIDIA, CC BY 4.0): 118,327 TypeScript runs across four releases, counted in the data itself, with a solved/unsolved label.
 
 - **Main analysis:** frameworks with an explicit edit tool. mini-SWE-agent is expected to be excluded, because it works through the shell; the pilot confirms this.
 - **Excluded:** runs with an unknown outcome, and runs whose code state cannot be rebuilt. Both numbers are reported.
@@ -94,4 +94,20 @@ Only if H2 and H3 are supported, and only after approval: apply the rule to a ru
 
 ## Deviations from the plan
 
-None so far.
+All changes below were made during the pilot, before any main analysis.
+
+| Date | Change | Reason | Seen before the change |
+|---|---|---|---|
+| 2027-01-01 | Number of TypeScript runs corrected from about 87,000 to 118,327 | The dataset card undercounts one release and labels another one differently | Index only |
+| 2027-01-01 | Compiler errors also count as a rejection | One real return was missed because the code did not compile, so no test failed | First 200 runs |
+| 2027-01-01 | `git stash` round trips no longer count as a return | Both detected returns were checks of whether failures already existed, not decisions to go back | First 200 runs |
+| 2027-01-01 | 800 more runs sampled, only for the hand check | Two detected returns are too few to judge the detector | First 200 runs |
+| 2027-01-01 | mini-SWE-agent excluded from the second sample | Its code state could be rebuilt in 11 of 40 runs | First 200 runs |
+
+### Rules for the hand check
+
+Written after reading the first 200 runs and before looking at any return in the 800 new ones. A return is **confirmed** only if all three hold:
+
+1. The agent's own edits bring the code back to the same content.
+2. Before that, the tests or the compiler reported an error on this code, and the error concerns the change. Failures that already existed do not count.
+3. Going back is a decision. Reverting for a moment to check something, or passing through old content in the middle of a larger edit, does not count.

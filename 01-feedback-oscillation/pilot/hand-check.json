@@ -1,0 +1,23 @@
+[
+ { "run": "4f3d5a7c", "confirmed": [88], "reason": "Goes back to a condition the compiler had rejected, after trying a stricter one" },
+ { "run": "0ca63c55", "confirmed": [140], "reason": "Undoes an approach and returns to code with failing tests; the return at 218 only removes a debug line" },
+ { "run": "69f42612", "confirmed": [318, 352, 364], "reason": "Adds and removes the same change three times, each time after failing tests" },
+ { "run": "f4434455", "confirmed": [54], "reason": "Second fix fails more tests, so it goes back to the first one" },
+ { "run": "ac67cd6b", "confirmed": [154, 172], "reason": "Switches twice between keeping and removing line breaks, both rejected by tests" },
+ { "run": "ae4e1ac1", "confirmed": [210, 218, 222], "reason": "Tries two variants in turn, both with failing tests" },
+ { "run": "89642cfd", "confirmed": [], "cause": "temporary check", "reason": "git stash and back, hidden inside a longer command" },
+ { "run": "f55f2180", "confirmed": [], "cause": "temporary check", "reason": "git stash and back, hidden inside a longer command; failures already existed" },
+ { "run": "749ac85c", "confirmed": [], "cause": "temporary check", "reason": "Removes a change to see whether it is needed; the failure was 'too many open files'" },
+ { "run": "c42b2700", "confirmed": [], "cause": "debug code", "reason": "Removes a debug line; the failing test was the agent's own mistake" },
+ { "run": "8082852e", "confirmed": [], "cause": "debug code", "reason": "Removes debug lines while still investigating" },
+ { "run": "ee96606f", "confirmed": [], "cause": "git cleanup", "reason": "Undid too much by accident and applied the same change again" },
+ { "run": "30619002", "confirmed": [], "cause": "git cleanup", "reason": "Undid everything by accident and applied the same change again" },
+ { "run": "fb151c67", "confirmed": [], "cause": "git cleanup", "reason": "Resets to clean up .gitignore, then applies the same change again" },
+ { "run": "62137743", "confirmed": [], "cause": "git cleanup", "reason": "Resets to clean up .gitignore, then applies the same change again" },
+ { "run": "e293614d", "confirmed": [], "cause": "git cleanup", "reason": "Resets, then applies the same change again; the failure was a wrong import in the agent's test" },
+ { "run": "6ebff0ba", "confirmed": [], "cause": "git cleanup", "reason": "Resets, then applies the same change again; the error was about compiler options" },
+ { "run": "e7d333a5", "confirmed": [], "cause": "git cleanup", "reason": "Resets, then applies the same change again" },
+ { "run": "3b80f675", "confirmed": [], "cause": "git cleanup", "reason": "Resets several times, then applies the same change again" },
+ { "run": "4f8013e5", "confirmed": [], "cause": "git cleanup", "reason": "Restores .gitignore, which the detector wrongly treats as source code; the failure was 'too many open files'" },
+ { "run": "113c6cb0", "confirmed": [], "cause": "typo", "reason": "Removes a line it had just duplicated by mistake" }
+]

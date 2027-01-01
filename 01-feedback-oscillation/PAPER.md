@@ -39,7 +39,7 @@ Points to develop: agents work in a loop of edits and tests; sometimes they retu
 - Definition of a return: [TODO, from docs/research-questions.md]
 - Stop rules and matched random control: [TODO, from docs/evaluation-plan.md]
 - Metrics and statistics: [TODO]
-- Pilot, and what changed after it: [TODO]
+- Pilot, and what changed after it: [TODO, from docs/pilot.md]
 - Deviations from the plan: [TODO]
 
 ## 4. Results

@@ -4,7 +4,9 @@ Coding agents sometimes bring their code back to a version that the tests alread
 
 It analyzes public recordings of agent runs, so it needs no model calls.
 
-**State:** idea narrowed after the [novelty check](docs/novelty-check.md). The next step is a pilot on 200 runs. There is no code yet.
+**State:** pilot done, next step to be decided.
+
+**Pilot result:** this happens rarely. 6 of 565 eligible runs went back to rejected code (1.1%, 95% interval 0.5 to 2.3%). Stopping them at that moment would have skipped only 0.72% of all messages. Of 21 runs the detector reported, 15 were false alarms, mostly git cleanup. Details and limits are in the [pilot report](docs/pilot.md).
 
 ## Research question
 
@@ -12,16 +14,57 @@ When an agent returns to an already rejected code state, is stopping there bette
 
 ## Install
 
-Nothing to install yet. Planned stack: TypeScript on Node.js, with Python only if the statistics need it. Exact commands and versions will be added with the first working version and tested from a clean clone.
+Requires Node.js 24 or later. It runs the TypeScript files directly, so there is no build step.
+
+```bash
+npm ci
+```
+
+```bash
+npm test
+```
 
 ## Run
 
-Nothing to run yet. The first version will provide commands to:
+List all TypeScript runs in the dataset. This downloads only the needed columns:
 
-- detect returns in one example run and show them step by step
-- analyze a sample of the public dataset
-- compare the stop rules
-- regenerate tables and figures
+```bash
+npm run index
+```
+
+Download the pilot sample of 200 runs, then analyze it:
+
+```bash
+npm run sample
+```
+
+```bash
+npm run analyze
+```
+
+The second sample of 800 runs, used only for the hand check:
+
+```bash
+npm run sample -- check-sample
+```
+
+```bash
+npm run analyze -- check-sample
+```
+
+Print the numbers in the pilot report:
+
+```bash
+npm run summary
+```
+
+Read one run step by step, for example the one that goes back and forth seven times:
+
+```bash
+node src/show.ts 295d14cc 148 270
+```
+
+Downloads go to `data/`, which is not committed. The sampled run IDs and derived results are in [`pilot/`](pilot/). Nothing from the recorded runs is ever executed; shell commands are only read.
 
 ## Limitations
 
@@ -40,6 +83,7 @@ Nothing to run yet. The first version will provide commands to:
 - [Novelty check](docs/novelty-check.md)
 - [Research questions](docs/research-questions.md)
 - [Evaluation plan](docs/evaluation-plan.md)
+- [Pilot report](docs/pilot.md)
 - [Paper skeleton](PAPER.md)
 - [Operational plan](../TASKS.md)
 

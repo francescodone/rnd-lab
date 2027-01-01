@@ -2,6 +2,8 @@
 
 Narrowed on 2027-01-01 after the [novelty check](novelty-check.md). Values marked *(proposed)* are confirmed after the pilot and frozen before the main analysis.
 
+> **After the pilot:** H1 is very unlikely to hold. The pilot also changed two definitions: compiler errors count as a rejection, and `git stash` round trips do not count as a return. See the [pilot report](pilot.md).
+
 ## Questions
 
 - **RQ1:** In TypeScript repositories, how often does a coding agent bring the code back to a state that the tests already rejected?

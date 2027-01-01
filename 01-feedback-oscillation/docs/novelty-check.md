@@ -56,7 +56,7 @@ All opened and read in the relevant sections on 2027-01-01.
 
 ## Data that makes the narrow version feasible
 
-[Open-SWE-Traces](https://huggingface.co/datasets/nvidia/Open-SWE-Traces) (NVIDIA, CC BY 4.0) lists about 87,000 TypeScript runs across its four releases, with a solved/unsolved label and five agent frameworks. In three TypeScript runs I inspected, edits and test commands were recorded. The first study could therefore run **without paying for any model calls**.
+[Open-SWE-Traces](https://huggingface.co/datasets/nvidia/Open-SWE-Traces) (NVIDIA, CC BY 4.0) holds 118,327 TypeScript runs across its four releases (counted in the data during the pilot), with a solved/unsolved label and five agent frameworks. In three TypeScript runs I inspected, edits and test commands were recorded. The first study could therefore run **without paying for any model calls**.
 
 ## Main risks
 
