@@ -1,0 +1,22 @@
+{
+  "name": "feedback-oscillation",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pilot: do coding agents return to code states that the tests already rejected?",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "index": "node src/build-index.ts",
+    "sample": "node src/draw-sample.ts",
+    "analyze": "node src/analyze.ts",
+    "summary": "node src/summary.ts",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "hyparquet": "1.33.2",
+    "hyparquet-compressors": "1.1.1"
+  }
+}

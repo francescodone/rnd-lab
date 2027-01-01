@@ -1,0 +1,3 @@
+node_modules/
+# Raw runs are not republished: they can contain personal data
+data/
